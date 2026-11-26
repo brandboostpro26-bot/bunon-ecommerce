@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { StoreSettings } from "@/types/database";
 
 export function StorefrontFooter({ settings }: { settings: StoreSettings }) {
-  const logoSrc = settings.logo_url || "/images/bunon-logo.jpg";
+  const logoSrc = settings.logo_url || "/images/logo.jpg";
 
   return (
     <footer

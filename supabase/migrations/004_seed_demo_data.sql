@@ -21,7 +21,7 @@ values (
   'বুনন',
   'Bunon',
   'Every Thread Holds a Story.',
-  '/images/bunon-logo.jpg',
+  '/images/bunon-logos1.jpg',
   '+880 1711-000000',
   'hello@bunonnbd.com',
   'বাড়ি ১৪, রোড ৬, ধানমন্ডি, ঢাকা-১২০৫',

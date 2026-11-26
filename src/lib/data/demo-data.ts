@@ -11,7 +11,7 @@ export const DEMO_STORE_SETTINGS: StoreSettings = {
   store_name_bn: "বুনন",
   store_name_en: "Bunon",
   tagline_en: "Every Thread Holds a Story.",
-  logo_url: "/images/bunon-logo.jpg",
+  logo_url: "/images/bunon-logos1.jpg",
   logo_path: null,
   contact_phone: "+880 1711-000000",
   contact_email: "hello@bunonnbd.com",
