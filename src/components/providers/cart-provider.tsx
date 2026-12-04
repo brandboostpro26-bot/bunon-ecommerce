@@ -35,7 +35,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          setItems(parsed);
+          queueMicrotask(() => setItems(parsed));
         }
       }
     } catch {

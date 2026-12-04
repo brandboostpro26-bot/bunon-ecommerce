@@ -43,6 +43,19 @@ npm run lint
 npm run build
 ```
 
+## Deploy on Vercel
+
+1. Push this repository to GitHub/GitLab and import it in [Vercel](https://vercel.com/new). Framework preset: **Next.js** (auto-detected). Build command `npm run build`, output handled automatically.
+2. In **Project Settings → Environment Variables**, add (for Production, Preview, and Development as needed):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only, never expose to the browser)
+   - `NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET=bunon-media`
+3. Apply `supabase/migrations/` to your Supabase project and point Supabase Auth site URL to your Vercel domain (`https://your-app.vercel.app`).
+4. Deploy. Without Supabase env vars the site still builds and runs in demo mode; order placement requires `SUPABASE_SERVICE_ROLE_KEY`.
+
+See `.env.example` for a template.
+
 ## Supabase Structure
 
 - `src/lib/supabase/client.ts` — Browser Supabase client
