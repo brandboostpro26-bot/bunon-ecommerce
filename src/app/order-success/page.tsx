@@ -4,6 +4,7 @@ import { CheckCircle2, ShoppingBag, Truck } from "lucide-react";
 import { StorefrontHeader } from "@/components/storefront/header";
 import { StorefrontFooter } from "@/components/storefront/footer";
 import { CopyOrderButton } from "@/components/storefront/copy-order-button";
+import { AutoWhatsAppRedirect } from "@/components/storefront/auto-whatsapp-redirect";
 import { Button } from "@/components/ui/button";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStoreSettings, isSupabaseConfigured } from "@/lib/data/storefront";
@@ -186,6 +187,26 @@ async function OrderSuccessContent({
             </div>
 
             <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <AutoWhatsAppRedirect
+                whatsappUrl={`https://wa.me/8801540163563?text=${encodeURIComponent(
+                  `নতুন অর্ডার: #${order.order_number}\nনাম: ${order.customer_name}\nফোন: ${order.customer_phone}\nঠিকানা: ${order.full_address}\nমোট: ৳${order.total_amount}`
+                )}`}
+              />
+              <Button
+                render={
+                  <a
+                    href={`https://wa.me/8801540163563?text=${encodeURIComponent(
+                      `নতুন অর্ডার: #${order.order_number}\nনাম: ${order.customer_name}\nফোন: ${order.customer_phone}\nঠিকানা: ${order.full_address}\nমোট: ৳${order.total_amount}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                nativeButton={false}
+                className="bg-emerald-600 text-white hover:bg-emerald-700 px-6 py-3.5 text-base font-semibold h-auto"
+              >
+                দ্রুত ডেলিভারি পেতে WhatsApp-এ কথা বলুন
+              </Button>
               <Button
                 render={<Link href="/shop" />}
                 nativeButton={false}

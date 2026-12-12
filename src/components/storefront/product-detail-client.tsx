@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
+import { ChevronLeft, ChevronRight, Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/components/providers/cart-provider";
 import { Badge } from "@/components/ui/badge";
@@ -95,6 +95,34 @@ export function ProductDetailClient({ product }: { product: Product }) {
             <Badge className="absolute top-4 left-4 bg-[#6b1d2f] px-3 py-1 text-sm text-white">
               {toBengaliDigits(discountPercent)}% ছাড়
             </Badge>
+          ) : null}
+          {images.length > 1 ? (
+            <>
+              <button
+                type="button"
+                aria-label="আগের ছবি"
+                onClick={() => {
+                  const idx = images.findIndex((img) => img.image_url === selectedImage);
+                  const prevIdx = (idx - 1 + images.length) % images.length;
+                  setSelectedImage(images[prevIdx].image_url);
+                }}
+                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/85 p-2 text-stone-800 shadow hover:bg-white transition cursor-pointer"
+              >
+                <ChevronLeft className="size-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="পরের ছবি"
+                onClick={() => {
+                  const idx = images.findIndex((img) => img.image_url === selectedImage);
+                  const nextIdx = (idx + 1) % images.length;
+                  setSelectedImage(images[nextIdx].image_url);
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/85 p-2 text-stone-800 shadow hover:bg-white transition cursor-pointer"
+              >
+                <ChevronRight className="size-5" />
+              </button>
+            </>
           ) : null}
         </div>
 

@@ -59,6 +59,7 @@ export async function getStoreSettings(): Promise<{
   settings: StoreSettings;
   isDemoMode: boolean;
 }> {
+  "use cache";
   if (!isSupabaseConfigured()) {
     return { settings: DEMO_STORE_SETTINGS, isDemoMode: true };
   }
@@ -90,6 +91,7 @@ export async function getStoreSettings(): Promise<{
 }
 
 export async function getHomepageData(): Promise<StorefrontHomeData> {
+  "use cache";
   if (!isSupabaseConfigured()) {
     return {
       isDemoMode: true,
@@ -248,6 +250,7 @@ export async function getProductBySlug(slug: string): Promise<{
   related: Product[];
   isDemoMode: boolean;
 }> {
+  "use cache";
   if (!isSupabaseConfigured()) {
     const found = DEMO_PRODUCTS.find((p) => p.slug === slug) ?? null;
     const related = found

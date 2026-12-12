@@ -128,8 +128,9 @@ export async function POST(request: Request) {
           { status: 404 }
         );
       }
+      console.error("create_cod_order error:", error);
       return NextResponse.json(
-        { error: "অর্ডার সংরক্ষণ করা যায়নি। অনুগ্রহ করে পরে চেষ্টা করুন।" },
+        { error: "অর্ডার সংরক্ষণ করা যায়নি। অনুগ্রহ করে পরে চেষ্টা করুন।", details: error.message },
         { status: 500 }
       );
     }

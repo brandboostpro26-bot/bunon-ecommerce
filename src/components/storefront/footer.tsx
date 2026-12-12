@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Mail, MapPin, Phone } from "lucide-react";
 import type { StoreSettings } from "@/types/database";
 
 export function StorefrontFooter({ settings }: { settings: StoreSettings }) {
@@ -107,6 +107,7 @@ export function StorefrontFooter({ settings }: { settings: StoreSettings }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-[#4a3e3a] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#6b1d2f] hover:bg-[#6b1d2f]"
                   >
+                    <Facebook className="size-4" />
                     ফেসবুক পেজ ভিজিট করুন
                   </a>
                 </li>

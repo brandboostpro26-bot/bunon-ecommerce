@@ -6,13 +6,16 @@ export default function ContactPage() {
       <h1 className="mb-4 text-3xl font-bold text-gray-900">যোগাযোগ</h1>
       <p className="mb-2 text-lg text-gray-700">যেকোনো প্রশ্নের জন্য নিচের WhatsApp নম্বরে লিখে পারেন:</p>
       <a
-        href="https://wa.me/8801610620034"
+        href="https://wa.me/8801540163563"
         target="_blank"
         rel="noopener noreferrer"
         className="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700"
       >
-        WhatsApp: 01610-620034
+        WhatsApp: 01540-163563
       </a>
+      <p className="mt-4 text-sm text-stone-600">
+        ঠিকানা: রোড নাম্বার ৭, বনশ্রী, ঢাকা-১২১৯
+      </p>
       <a
         href="https://www.facebook.com/share/1GProTfeYW/"
         target="_blank"
