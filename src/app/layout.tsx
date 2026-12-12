@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   title: "Bunon (বুনন) — Every Thread Holds a Story",
   description:
     "বাংলাদেশের ঐতিহ্যবাহী ও প্রিমিয়াম শাড়ির অনলাইন স্টোর — বুনন (Bunon)।",
+  icons: {
+    icon: "/images/bunon-logos1.jpg",
+    apple: "/images/bunon-logos1.jpg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
